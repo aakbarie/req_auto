@@ -2,3 +2,9 @@
 .Rhistory
 .RData
 .Ruserdata
+
+.Renviron
+*.sqlite*
+*.db
+*.db-*
+__pycache__/

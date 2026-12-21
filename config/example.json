@@ -1,0 +1,23 @@
+{
+ "Q01":"Supervisors repeatedly redistribute authorizations between nurses.",
+ "Q02":"The morning queue is growing and handoffs interrupt reviews.",
+ "Q03":"Utilization management nurses and shift supervisors.",
+ "Q04":"A referral arrives in the queue. A supervisor reviews workload, assigns it, and checks the queue again after lunch.",
+ "Q05":"An authorization enters the unassigned queue.",
+ "Q06":"About 80 authorizations each weekday, estimated from last week's dashboard.",
+ "Q07":"Two supervisors each spend about 45 minutes per day redistributing cases.",
+ "Q08":"The count of open cases hides differences in complexity and staff availability.",
+ "Q09":"Authorization work queue, staffing roster and a shared spreadsheet.",
+ "Q10":"Case type, time received, assigned team, shift coverage and required specialty.",
+ "Q11":"Supervisors decide who can take a case and whether to reassign it.",
+ "Q12":"A supervisor must be able to override an assignment.",
+ "Q13":"An urgent referral may arrive just before a shift change.",
+ "Q14":"Flag incomplete referrals for supervisor review.",
+ "Q15":"Start the shift with an accurate view of capacity and review the exceptions.",
+ "Q16":"Show available nurses and their current workload together.",
+ "Q17":"Summarize daily reassignments by team and reason.",
+ "Q18":"Unknown",
+ "Q19":"Reduce reassignments without increasing time to first review.",
+ "Q20":"The UM director and shift supervisors.",
+ "W":"I wish I could see who is available without switching between three screens.\nWhen I move a case, I want the next supervisor to see why it moved."
+}

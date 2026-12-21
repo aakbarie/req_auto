@@ -1,0 +1,39 @@
+{
+  "organization": "Central California Alliance for Health",
+  "version": "Alliance pilot 0.1",
+  "groups": [
+    {"title":"The problem", "hint":"Think about the last time this happened. Describe the work in your own words.", "questions":[
+      "What business problem are you trying to solve?",
+      "Why does this problem need to be addressed now?",
+      "Who experiences this problem?",
+      "Describe how the work is performed today, from beginning to end."
+    ]},
+    {"title":"Workload & friction","hint":"Estimates are fine. Include a time period and say how you estimated it.", "questions":[
+      "What triggers this process?",
+      "How frequently does this occur, and what volume of work is involved?",
+      "How much staff time does the current process consume?",
+      "Where do delays, errors or unnecessary work occur?"
+    ]},
+    {"title":"Systems & rules","hint":"Name the sources people actually use. Reference a policy by title, without copying restricted data.", "questions":[
+      "What systems, applications or documents are currently involved?",
+      "What information is required to perform the work?",
+      "What decisions must employees make during this process?",
+      "What business rules or policies govern those decisions?"
+    ]},
+    {"title":"Exceptions & needs","hint":"Include a situation where the usual process breaks down. Separate current practice from what you need.", "questions":[
+      "What exceptions require special handling?",
+      "What should happen when information is missing or incorrect?",
+      "Describe how you would ideally perform this work.",
+      "What capabilities are essential to achieving that outcome?"
+    ]},
+    {"title":"Results & ownership","hint":"Describe a result you could observe, who would verify it, and any constraints on the work.", "questions":[
+      "What reports, notifications or documentation are required?",
+      "What regulatory, contractual or operational deadlines apply?",
+      "How will you determine whether the change was successful?",
+      "Who has the authority to validate and approve the resulting requirements?"
+    ]}
+  ],
+  "wishlist":"Imagine you could redesign how you do your work. What frustrates you, what would you change, and what would a good day look like? Describe the experience you want without worrying about technology, cost or feasibility.",
+  "priorities":["Unrated","Regulatory","Mission critical","Optimization"],
+  "levels":["Unclassified","1 · Enterprise or multi-system","2 · Full system","3 · Department or feature","4 · Operational","5 · Minor change"]
+}
