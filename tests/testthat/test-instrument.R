@@ -1,0 +1,21 @@
+test_that("answers are validated", {
+  org <- test_org()
+  q4 <- question_by_id(org$questions, "Q4")
+  expect_match(answer_problems(q4, list(value = character(0), detail = "")), "answer")
+  expect_match(answer_problems(q4, list(value = c("Not sure", "Claims system"), detail = "")), "combined")
+  expect_match(answer_problems(q4, list(value = "Other", detail = "")), "fill in")
+  expect_length(answer_problems(q4, list(value = "Other", detail = "Fax server")), 0)
+  expect_length(validate_answers(org$questions, persona_um_nurse$answers), 0)
+  expect_length(validate_answers(org$questions, persona_report_fix$answers), 0)
+})
+test_that("the problem and the wish are both required, in a sentence or two", {
+  expect_length(narrative_problems("", "short", ""), 3)
+  expect_match(problem_problems("Jordan", "Too short."), "couple of sentences")
+  expect_match(wishlist_problems(""), "wish")
+  expect_length(narrative_problems(persona_um_nurse$requester, persona_um_nurse$problem, persona_um_nurse$wishlist), 0)
+})
+test_that("answers can be found by key, not number", {
+  org <- test_org()
+  expect_identical(answer_string(persona_um_nurse$answers, org, "approver"), "Sam Rivera")
+  expect_identical(answer_values(persona_um_nurse$answers, org, "weekly_time"), "21\u201340 hours")
+})

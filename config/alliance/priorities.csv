@@ -1,0 +1,8 @@
+priority,order,qid,option,reason
+Regulatory,1,Q13,"A regulation, contract or audit requires it","A regulation, contract or audit requires the change (question 13)."
+Regulatory,1,Q14,Required by regulation or contract,The date is set by a regulation or contract (question 14).
+Mission Critical,2,Q18,A regulatory or financial penalty,A one-day stoppage would bring a regulatory or financial penalty (question 18).
+Mission Critical,2,Q18,Members or providers are affected,A one-day stoppage would affect members or providers (question 18).
+Mission Critical,2,Q16,"Yes, directly",The work directly affects decisions about members (question 16).
+Mission Critical,2,Q13,Members or providers are affected,The request is driven by an effect on members or providers (question 13).
+Optimization,3,,,None of the Regulatory or Mission Critical conditions apply.

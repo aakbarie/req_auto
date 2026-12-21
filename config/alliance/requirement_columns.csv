@@ -1,0 +1,20 @@
+column,order,group,field
+Requirement ID,1,Identification,id
+Requirement Type,2,Identification,type
+Priority,3,Identification,priority
+Scope Category,4,Identification,scope_category
+Scenario,5,Definition,scenario
+Requirement,6,Definition,statement
+Acceptance Criteria,7,Definition,acceptance_text
+Business Approval Notes,8,Documentation,review_note
+Change Updates,9,Documentation,
+Assigned Owner,10,Validation,
+Approver 1,11,Validation,approver
+Approver 2,12,Validation,
+App Services Review,13,Validation,
+ADO Requirement,14,Delivery tracking,
+Solution Status,15,Delivery tracking,
+Configuration Status,16,Delivery tracking,
+UAT Status,17,Delivery tracking,
+Percent Complete,18,Delivery tracking,
+Comments,19,Delivery tracking,

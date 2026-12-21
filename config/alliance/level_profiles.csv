@@ -1,0 +1,6 @@
+level,label,typical_duration,change_authority,approvals,analyst_review
+1,Program,6–18 months,Steering committee and change control board,Business owner; Sponsor; App Services review,TRUE
+2,Enterprise project,6–12 months,Steering committee,Business owner; Sponsor; App Services review,TRUE
+3,Department project,3–6 months,"Project manager, escalating to the steering committee when a change is out of scope",Business owner; App Services review,FALSE
+4,Operational project,1–3 months,Project manager,Business owner; App Services review,FALSE
+5,Minor change,Under 1 month,Project manager,Business owner,FALSE

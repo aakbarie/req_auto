@@ -1,0 +1,227 @@
+---
+title: "Business Requirements Document"
+params:
+  data: brd-data.json
+# Smart punctuation off: the employee's words must reach the document
+# exactly as typed, straight quotes included.
+format:
+  docx:
+    reference-doc: reference.docx
+    from: markdown-smart
+  typst:
+    from: markdown-smart
+    papersize: us-letter
+    margin:
+      x: 0.9in
+      y: 0.85in
+    fontsize: 10pt
+    mainfont: "Helvetica Neue"
+    fig-format: png
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+source("_brd.R")
+b <- jsonlite::read_json(params$data, simplifyVector = FALSE)
+m <- b$meta
+cs <- b$current_state
+ds <- b$desired_state
+```
+
+```{r}
+#| results: asis
+out("**", esc(m$Title), "**")
+muted(paste(m$`Request ID`, "\u00b7", m$Status))
+if (!isTRUE(b$approved)) out("**DRAFT.** The business owner has not approved these requirements.")
+```
+
+# Summary
+
+```{r}
+#| results: asis
+para(m$Summary)
+kv("Submitted by", paste0(m$`Submitted by`, if (nzchar(m$Department %||% "")) paste0(", ", m$Department), ", on ", m$`Submitted on`))
+kv("Named approver", m$`Named approver`)
+kv("Project level", m$`Project level`)
+kv("Priority", paste0(b$classification$priority, ". ", txt(b$classification$reasons)))
+kv("Typical duration", b$classification$duration)
+oc <- b$origin_counts
+kv("Requirements", sprintf("%d explicit, %d derived, %d proposed", oc$explicit, oc$derived, oc$proposed))
+kv("Drafted by", m$`Drafted by`)
+muted(b$note)
+```
+
+## What happens next
+
+```{r}
+#| results: asis
+if (length(b$actions)) {
+  for (a in b$actions) out("**", esc(a$owner), "** ", esc(paste(unlist(a$items), collapse = ". ")), ".")
+} else none("Nothing is waiting.")
+```
+
+# In the employee's words
+
+```{r}
+#| results: asis
+muted("Kept exactly as written. Every requirement below traces back to these words or to the questionnaire answers.")
+heading("The problem", 3)
+quoted(b$narrative$problem)
+heading("If they had a genie, they would ask for", 3)
+quoted(b$narrative$wishlist)
+muted(paste0("Fingerprint ", b$narrative$sha256, if (isTRUE(b$narrative$intact)) ", unchanged since submission." else ". WARNING: the words no longer match the fingerprint."))
+```
+
+# How the work runs today
+
+```{r}
+#| results: asis
+muted("From the 20 questionnaire answers only.")
+para(cs$summary)
+if (has(cs$steps)) {
+  heading("The process", 3)
+  numbered(vapply(cs$steps, function(s) paste0(s$step, if (nzchar(s$who %||% "")) paste0(" (", s$who, if (nzchar(s$system %||% "")) paste0(", ", s$system), ")")), ""))
+}
+if (has(cs$actors)) { heading("Who takes part", 3); bullets(vapply(cs$actors, function(a) paste0(a$role, ": ", a$part), "")) }
+if (has(cs$business_rules)) { heading("Business rules", 3); bullets(vapply(cs$business_rules, function(r) paste0(r$rule, questions_text(r$questions)), "")) }
+if (has(cs$exceptions)) { heading("Exceptions", 3); bullets(vapply(cs$exceptions, function(e) paste0(e$exception, questions_text(e$questions)), "")) }
+if (has(cs$constraints)) { heading("Constraints", 3); bullets(vapply(cs$constraints, function(k) paste0(tools::toTitleCase(k$kind), ": ", k$constraint, questions_text(k$questions)), "")) }
+if (has(cs$facts)) { heading("Volume and effort", 3); bullets(vapply(cs$facts, function(f) paste0(f$fact, questions_text(f$questions)), "")) }
+if (has(cs$systems)) kv("Systems", paste(unlist(cs$systems), collapse = ", "))
+if (has(cs$success_measure)) kv("Success looks like", cs$success_measure)
+```
+
+# What the employee wants
+
+```{r}
+#| results: asis
+muted("From the employee's own words only.")
+para(ds$summary)
+word <- function(x) if (nzchar(x$quote %||% "")) paste0(" \u201c", x$quote, "\u201d", if (!isTRUE(x$verbatim)) " (paraphrase)") else ""
+if (has(ds$pain_points)) { heading("What gets in the way", 3); bullets(vapply(ds$pain_points, function(p) paste0(p$pain, ".", word(p)), "")) }
+if (has(ds$desired_capabilities)) { heading("What they want to be able to do", 3); bullets(vapply(ds$desired_capabilities, function(p) paste0(p$capability, ".", word(p)), "")) }
+if (has(ds$stated_solutions)) {
+  heading("Solutions they suggested, and the needs underneath", 3)
+  muted("A suggested solution is not a requirement. The needs under it are what the requirements address.")
+  for (s in ds$stated_solutions) {
+    out("**", s$id, "** ", esc(s$solution), ".", esc(word(s)))
+    bullets(s$underlying_needs)
+  }
+}
+if (has(ds$expected_improvements)) { heading("What would get better", 3); bullets(vapply(ds$expected_improvements, function(p) paste0(p$improvement, ".", word(p)), "")) }
+```
+
+# Gap analysis
+
+```{r}
+#| results: asis
+if (has(b$gaps)) {
+  table_md(c("Gap", "Today", "Wanted", "What has to change", "Closed by"),
+           lapply(b$gaps, function(g) c(paste(g$id, g$area), g$today, g$desired, g$gap, g$closed_by)),
+           c(1.4, 2.2, 2.2, 2.2, 1.1))
+} else none()
+if (has(b$problem_statements)) {
+  heading("Problem statements", 2)
+  for (p in b$problem_statements) out("**", p$id, "** ", esc(p$statement), if (nzchar(p$quote %||% "")) esc(paste0(" \u201c", p$quote, "\u201d")))
+}
+```
+
+# Requirements
+
+```{r}
+#| results: asis
+muted("Explicit: the employee said it. Derived: it follows from what they said or answered. Proposed: recommended by the drafter, and not part of the package until the business owner accepts it.")
+reqs <- b$requirements
+types <- unique(vapply(reqs, function(r) r$type, ""))
+if (!length(reqs)) none()
+for (t in types) {
+  heading(t, 2)
+  for (r in Filter(function(r) identical(r$type, t), reqs)) {
+    heading(paste(r$id, "\u00b7", r$origin, "\u00b7", r$priority, "\u00b7", r$decision), 4)
+    out("**", esc(r$statement), "**")
+    if (has(r$scenario)) kv("When", r$scenario)
+    if (has(r$acceptance)) {
+      out("*Acceptance criteria*")
+      numbered(vapply(r$acceptance, function(a) sprintf("Given %s, when %s, then %s.", sub("[.]$", "", a$given), sub("[.]$", "", a$when), sub("[.]$", "", a$then)), ""))
+    }
+    out("*In their words*")
+    for (w in unlist(r$words)) quoted(w)
+    if (has(r$rationale)) kv("Why it is proposed", r$rationale)
+    if (has(r$note)) kv("Business owner's note", r$note)
+    if (has(r$flags)) kv("Check notes", paste(unlist(r$flags), collapse = " "))
+  }
+}
+```
+
+# Use cases
+
+```{r}
+#| results: asis
+if (!has(b$use_cases)) none()
+for (u in b$use_cases) {
+  heading(paste(u$id, esc(u$title)), 2)
+  kv("Actor", u$actor)
+  kv("Starts when", u$trigger)
+  out("*Main flow*")
+  numbered(u$main_flow)
+  for (a in u$alternate_flows) {
+    out("*Alternate flow:* ", esc(a$condition))
+    numbered(a$steps)
+  }
+  if (has(u$requirement_refs)) kv("Requirements exercised", paste(unlist(u$requirement_refs), collapse = ", "))
+}
+```
+
+# Decisions to make
+
+```{r}
+#| results: asis
+muted("Most unblocking first. Each names who decides and which requirements wait on the answer.")
+items <- c(b$decisions, lapply(b$classification_issues, function(o) c(o, list(kind_label = "Missing evidence", blocks = list()))))
+if (!length(items)) none()
+for (k in seq_along(items)) {
+  o <- items[[k]]
+  out(k, ". **", esc(o$question), "** ", esc(paste0(o$kind_label, ". Owner: ", o$owner %||% "Business owner", ".",
+      if (has(o$blocks)) paste0(" Waiting on it: ", paste(unlist(o$blocks), collapse = ", "), "."))))
+  if (has(o$why)) muted(o$why)
+}
+if (has(b$assumptions)) { heading("Assumptions to check", 2); bullets(b$assumptions) }
+```
+
+# Classification
+
+```{r}
+#| results: asis
+cl <- b$classification
+kv("Project level", paste0(cl$level, ", ", cl$label))
+kv("Who decides changes", cl$authority)
+kv("Approvals needed", paste(unlist(cl$approvals), collapse = ", "))
+muted(cl$rule)
+table_md(c("Dimension", "Level", "Set by"), lapply(cl$dimensions, function(d) c(d$label, d$level, d$reasons)), c(1.6, 0.6, 4))
+heading("Documents for this level", 2)
+table_md(c("Document", "Status"), lapply(cl$documents, function(d) c(d$document, d$status)), c(4, 1.5))
+```
+
+# Approval
+
+```{r}
+#| results: asis
+if (isTRUE(b$approved)) {
+  kv("Approved by", b$approval$by)
+  kv("Approved on", b$approval$on)
+  kv("Note", b$approval$note)
+} else none("Not yet approved.")
+```
+
+# Appendix: the questionnaire
+
+```{r}
+#| results: asis
+muted("Used by lists the requirements that cite each answer.")
+table_md(c("Question", "Answer", "Used by"), lapply(b$answers, function(a) c(paste0(a$qid, ". ", a$question), a$answer, a$used_by)), c(3, 3, 1.2))
+if (has(b$check_log)) { heading("What the checks changed", 2); bullets(b$check_log) }
+```

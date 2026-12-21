@@ -1,0 +1,17 @@
+document,L1,L2,L3,L4,L5,condition
+Project charter,Required,Required,Recommended,Optional,Optional,
+Business requirements document (BRD),Required,Required,Required,Required,Recommended,
+Use cases,Required,Required,Recommended,Optional,Optional,
+Acceptance criteria,Required,Required,Required,Required,Required,
+Functional specification,Required,Required,Recommended,Conditional,Optional,Q7:A whole system|Several systems|Several parts of one system
+Source-to-target data mapping,Conditional,Conditional,Conditional,Conditional,Optional,Q5:Between our systems|With outside partners
+Business workflow diagrams,Required,Required,Recommended,Optional,Optional,
+Systems workflow diagram,Required,Recommended,Conditional,Optional,Optional,Q5:Between our systems|With outside partners
+Requirements tracing,Required,Required,Required,Recommended,Optional,
+Epic or solution requirements,Required,Recommended,Optional,Optional,Optional,
+Goals and metrics,Required,Required,Required,Recommended,Recommended,
+Features,Recommended,Recommended,Recommended,Optional,Optional,
+Work items or user stories,Recommended,Recommended,Recommended,Required,Required,
+End users or personas,Recommended,Recommended,Optional,Optional,Optional,
+Regulatory requirements,Conditional,Conditional,Conditional,Conditional,Conditional,Q17:@any
+Non-functional requirements,Required,Required,Recommended,Conditional,Optional,Q15:Member health information|Other confidential data

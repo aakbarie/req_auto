@@ -1,0 +1,5 @@
+area,project_manager_decides_if,steering_committee_if,change_control_board_if,sponsor_if
+Scope,The change is within the original project scope.,The change is out of scope.,,
+Budget,The change can be absorbed into the current project budget.,The change needs funds beyond any contingency reserve.,The change needs the contingency reserve released.,
+Schedule,The change can be absorbed into the current project schedule.,The change delays the final project close date.,The change delays key milestone dates.,
+Requirements,The change links to an existing business requirement.,,,The change needs a new or changed business requirement.

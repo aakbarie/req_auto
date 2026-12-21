@@ -1,0 +1,3 @@
+source,label,authority,path
+test_reg,Test regulator letters,regulator,tests/testthat/fixtures/policies
+test_plan,Test plan policies,plan,

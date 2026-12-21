@@ -1,0 +1,5 @@
+source,label,authority,path
+dhcs_apl,DHCS All Plan Letters,regulator,${REQAUTO_POLICY_APL}
+alliance,Alliance policies,plan,${REQAUTO_POLICY_ALLIANCE}
+alliance_docs,Alliance provider manual and member documents,plan,data/policies/alliance_docs
+state_federal,State and federal privacy and access documents,regulator,data/policies/state_federal

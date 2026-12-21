@@ -1,0 +1,6 @@
+role,intake_duty
+Stakeholder (requester),Describes the problem and answers the 20 questions.
+Business owner,"Reviews every requirement, decides each Proposed one and approves the package. Cannot be the requester."
+Business Analyst,Reviews Level 1 and 2 packages before the business owner approves them.
+"IT (App Services, Data Analytics and QA)",Receives the approved package and completes the App Services review column.
+Project Manager,Receives approved Level 1 to 3 packages and runs change control.
