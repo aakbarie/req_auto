@@ -21,6 +21,9 @@ The aim, under limits on what we can ask, store and compute, is to give the
 most actionable information. See [DESIGN.md](DESIGN.md) for how the design
 serves that aim and for the decisions still open.
 
+For a concise, end-to-end view of the Shiny journey and technical flow, see
+[APP_OVERVIEW.md](APP_OVERVIEW.md).
+
 ## Run it
 
 You need:
